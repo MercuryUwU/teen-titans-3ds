@@ -17,7 +17,7 @@ Donations are very much appreciated, but never required: ☕ [ko-fi.com/mercuryu
 ## Download
 
 - [Download 1.0 (.zip)](https://github.com/MercuryUwU/teen-titans-3ds/raw/main/downloads/TeenTitans-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
-  SHA-256 `3a15e0b0e42d7aa3aed9861547491c13af74a822d13eaa835bbfff7993cafbbf`
+  SHA-256 `2df81f6c893cf48f6b91759a9e91d7add35839c21c270ead0c634ce34a6c3169`
 
 **No ROM is included.** You need your own copy: Teen Titans (USA) (En,Fr), 8 MB, SHA-1 `94bf3fc459321450ff2b1e75a0b98efacffd2d0b`.
 
