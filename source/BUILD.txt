@@ -1,0 +1,35 @@
+Teen Titans for 3DS: how to build it
+====================================
+You need your own ROM: Teen Titans (USA) (En,Fr), 8 MB,
+SHA-1 94bf3fc459321450ff2b1e75a0b98efacffd2d0b. The ROM and everything made from it stay on your
+computer; nothing of it is in this repository.
+
+Tools
+- devkitPro with devkitARM, libctru, citro3d and citro2d in /opt/devkitpro (package group 3ds-dev)
+- makerom (github.com/3DSGuy/Project_CTR) and bannertool in your PATH
+- Python 3 and bash (Linux, macOS or WSL)
+- opendsp/ holds a built copy of OpenDSP, linked for consoles without a dumped DSP firmware
+
+3DS build, from this folder
+  bash platform/build_3ds.sh tt1 /path/to/your/tt1.gba /tmp/out
+gives /tmp/out/TeenTitans.3dsx and .cia. The first build takes a few minutes.
+
+What it does
+1. tools/recomp.py translates the game's Thumb and ARM code to C. games/tt1/entries.txt lists the
+   addresses where code starts and the code that the game copies to fast RAM. Code that is not
+   listed still runs, in a slower interpreter (runtime/cpu.c).
+2. Everything is compiled with the runtime (runtime/): memory, picture, sound, saves, bottom
+   screen. The map is drawn from the player's ROM while playing (games/titans/map.h).
+
+PC test build (Linux, gcc)
+  PANEL=games/tt1/panel.c bash tools/build_host.sh tt1.gba /tmp/rc /tmp/tt1 games/tt1/entries.txt
+  mkdir /tmp/shots; /tmp/tt1 tt1.gba 3000 -shot 300 /tmp/shots
+See runtime/main_host.c for the other options (button scripts, save states, sound).
+tools/lock.sh compares the translated code with the interpreter.
+
+Folders
+  runtime/        the part that is the same for every GBA game
+  tools/          the translator, the font maker, helpers
+  platform/       3DS build script and .cia template
+  games/tt1/      this game: addresses, bottom screen, menu art
+  games/titans/   the map, the same for both Teen Titans games
